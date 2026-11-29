@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Despedida del Año — En la casa de Meche</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (títulos redondeados festivos) + Plus Jakarta Sans (legibilidad moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --neon-pink: #ff2eb8;
+      --neon-cyan: #38f6ff;
+      --neon-lime: #84ff00;
+      --neon-yellow: #fff038;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #070b24;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Canvas fijo de fondo a pantalla completa */
+    #partyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    /* Tipografía redondeada estilo flyer neón */
+    .font-poster {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Título principal con contorno oscuro y resplandor rosa/magenta */
+    .title-neon-pink {
+      color: #ff6be0;
+      -webkit-text-stroke: 2px #260638;
+      paint-order: stroke fill;
+      text-shadow:
+        0 0 10px rgba(255, 46, 184, 0.95),
+        0 0 24px rgba(255, 46, 184, 0.75),
+        0 4px 12px rgba(10, 4, 28, 0.9);
+    }
+
+    /* Subtítulo con resplandor celeste neón */
+    .subtitle-neon-cyan {
+      color: #e8fcff;
+      -webkit-text-stroke: 1.5px #071936;
+      paint-order: stroke fill;
+      text-shadow:
+        0 0 10px rgba(56, 246, 255, 0.95),
+        0 0 22px rgba(56, 246, 255, 0.7),
+        0 3px 8px rgba(4, 10, 28, 0.9);
+    }
+
+    /* Contenedor central oscuro con borde verde lima neón */
+    .neon-lime-card {
+      background: linear-gradient(180deg, rgba(10, 16, 40, 0.86) 0%, rgba(7, 11, 29, 0.92) 100%);
+      border: 3px solid #84ff00;
+      box-shadow:
+        0 0 16px rgba(132, 255, 0, 0.65),
+        inset 0 0 14px rgba(132, 255, 0, 0.22),
+        0 14px 32px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .text-neon-yellow {
+      color: #fff247;
+      text-shadow:
+        0 0 10px rgba(255, 242, 71, 0.65),
+        0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .text-neon-cyan {
+      color: #5ef8ff;
+      text-shadow:
+        0 0 10px rgba(94, 248, 255, 0.65),
+        0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .text-neon-lime {
+      color: #a6ff3b;
+      text-shadow:
+        0 0 10px rgba(132, 255, 0, 0.65),
+        0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .text-neon-pink {
+      color: #ff5cd2;
+      text-shadow:
+        0 0 12px rgba(255, 46, 184, 0.85),
+        0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Botón de confirmar asistencia */
+    .btn-rsvp-neon {
+      background: linear-gradient(135deg, rgba(255, 46, 184, 0.26) 0%, rgba(138, 43, 226, 0.34) 100%);
+      border: 2.5px solid #ff47c6;
+      box-shadow:
+        0 0 16px rgba(255, 46, 184, 0.55),
+        inset 0 0 12px rgba(255, 46, 184, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-rsvp-neon:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 0 24px rgba(255, 46, 184, 0.85),
+        inset 0 0 16px rgba(255, 46, 184, 0.38);
+    }
+
+    .btn-rsvp-neon:active {
+      transform: scale(0.98);
+    }
+
+    /* Botón WhatsApp neón esmeralda */
+    .btn-whatsapp-neon {
+      background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+      border: 2px solid #4ade80;
+      color: #ffffff;
+      box-shadow:
+        0 0 16px rgba(74, 222, 128, 0.5),
+        0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-whatsapp-neon:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow:
+        0 0 24px rgba(74, 222, 128, 0.78),
+        0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-whatsapp-neon:active {
+      transform: scale(0.98);
+    }
+
+    /* Botón secundario neón fiesta */
+    .btn-neon-party {
+      background: linear-gradient(135deg, #ff2eb8 0%, #9333ea 100%);
+      border: 1.5px solid #ff85da;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 46, 184, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-neon-party:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px rgba(255, 46, 184, 0.85);
+    }
+
+    /* Cajas del contador */
+    .countdown-pill {
+      background: rgba(8, 13, 34, 0.78);
+      border: 1.5px solid rgba(56, 246, 255, 0.45);
+      box-shadow: 0 0 12px rgba(56, 246, 255, 0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Superficie de modales */
+    .neon-modal-surface {
+      background: linear-gradient(180deg, #0d1433 0%, #080c21 100%);
+      border: 2px solid rgba(56, 246, 255, 0.55);
+      box-shadow:
+        0 0 32px rgba(255, 46, 184, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #070b24 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col items-center justify-between selection:bg-fuchsia-500 selection:text-white">
+  <!-- Canvas animado de fondo (soles neón, palmeras, nubes, cócteles, confeti y olas) -->
+  <canvas id="partyCanvas"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL DE LA INVITACIÓN (DISEÑO INSPIRADO EN EL BOCETO)  -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 w-full max-w-lg mx-auto px-4 pt-32 sm:pt-36 pb-14 flex flex-col items-center text-center">
+    <!-- Título principal estilo flyer -->
+    <header class="w-full animate-float-slow">
+      <h1 class="font-poster title-neon-pink text-4xl sm:text-5xl md:text-[3.35rem] font-bold uppercase leading-[1.04] tracking-wide">
+        DESPEDIDA DEL AÑO
+      </h1>
+      <p class="font-poster subtitle-neon-cyan text-xl sm:text-2xl md:text-[1.65rem] font-semibold mt-1.5">
+        En la casa de Meche – ¡Se arma!
+      </p>
+    </header>
+
+    <!-- Espacio visual central para lucir el Sol con gafas de sol en el Canvas -->
+    <div id="coolSunTapZone" title="¡Tocá al sol con gafas!" class="w-44 h-36 sm:h-40 my-1 cursor-pointer select-none" aria-hidden="true"></div>
+
+    <!-- Recuadro central oscuro con borde verde lima neón -->
+    <section
+      aria-label="Detalles de fecha y lugar"
+      class="w-full rounded-3xl neon-lime-card px-4 py-4 sm:px-6 sm:py-5 space-y-3"
+    >
+      <!-- Fecha y Hora -->
+      <div class="flex items-center justify-center gap-3">
+        <span class="shrink-0 w-9 h-9 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/50 flex items-center justify-center shadow-[0_0_12px_rgba(255,46,184,0.45)]">
+          <!-- Icono Calendario Neón -->
+          <svg class="w-5 h-5 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+            <circle cx="8.5" cy="14.5" r="1" fill="currentColor" />
+            <circle cx="12" cy="14.5" r="1" fill="currentColor" />
+            <circle cx="15.5" cy="14.5" r="1" fill="currentColor" />
+          </svg>
+        </span>
+        <p class="font-poster text-neon-yellow text-2xl sm:text-[1.85rem] font-bold tracking-tight leading-none">
+          Sábado 12 - 16:30 hs
+        </p>
+      </div>
+
+      <!-- Dirección con enlace directo a Google Maps -->
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Miguel+Can%C3%A9+3770,+San+Fernando"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Abrir ubicación en Google Maps"
+        class="group flex items-center justify-center gap-2.5 pt-0.5 rounded-xl py-1 px-2 hover:bg-cyan-400/10 transition-colors"
+      >
+        <span class="shrink-0 w-8 h-8 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/50 flex items-center justify-center shadow-[0_0_10px_rgba(255,46,184,0.4)] group-hover:scale-110 transition-transform">
+          <!-- Icono Pin Ubicación -->
+          <svg class="w-4 h-4 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+        </span>
+        <span class="font-poster text-neon-cyan text-lg sm:text-[1.35rem] font-semibold underline decoration-cyan-400/40 underline-offset-4 group-hover:decoration-cyan-300">
+          Miguel Cané 3770, San Fernando
+        </span>
+      </a>
+    </section>
+
+    <!-- Nota: Traer algo para compartir -->
+    <div class="mt-4 flex items-center justify-center gap-2.5 px-3">
+      <span class="shrink-0 w-8 h-8 rounded-xl bg-lime-400/15 border border-lime-400/50 flex items-center justify-center shadow-[0_0_12px_rgba(132,255,0,0.4)]">
+        <!-- Icono Regalo Neón -->
+        <svg class="w-5 h-5 text-lime-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="8" width="18" height="4" rx="1" />
+          <path d="M12 8v13M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+          <path stroke-linecap="round" d="M12 8H8.5a2.5 2.5 0 110-5C11 3 12 8 12 8zm0 0h3.5a2.5 2.5 0 100-5C13 3 12 8 12 8z" />
+        </svg>
+      </span>
+      <p class="font-poster text-neon-lime text-xl sm:text-2xl font-bold">
+        Traer algo para compartir
+      </p>
+    </div>
+
+    <!-- Botón Principal: Confirmar Asistencia -->
+    <div class="w-full mt-3.5 space-y-2.5">
+      <button
+        id="openRsvpBtn"
+        type="button"
+        class="w-full py-3.5 px-5 rounded-2xl btn-rsvp-neon flex items-center justify-center gap-3 cursor-pointer"
+      >
+        <span
+          id="rsvpCheckIconBox"
+          class="w-7 h-7 rounded-lg border-2 border-pink-400 bg-pink-500/15 flex items-center justify-center shadow-[0_0_10px_rgba(255,46,184,0.5)] transition-all"
+        >
+          <svg id="rsvpCheckSvg" class="w-4 h-4 text-pink-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <span id="rsvpBtnLabel" class="font-poster text-neon-pink text-xl sm:text-2xl font-bold tracking-wide">
+          Confirmar asistencia
+        </span>
+      </button>
+
+      <!-- Acceso rápido al Pase VIP si ya confirmó -->
+      <button
+        id="viewMyVipPassBtn"
+        type="button"
+        class="hidden w-full py-2.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-xs sm:text-sm font-bold items-center justify-center gap-2 transition-colors cursor-pointer"
+      >
+        <span>🎟️ Ver mi Pase VIP confirmado</span>
+      </button>
+    </div>
+
+    <!-- Contador Regresivo en Vivo -->
+    <section aria-label="Cuenta regresiva" class="w-full mt-5">
+      <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-cyan-200/90 mb-2 drop-shadow">
+        Falta para que se arme
+      </p>
+      <div class="grid grid-cols-4 gap-2 sm:gap-2.5">
+        <div class="countdown-pill rounded-2xl py-2 px-1.5">
+          <span id="cdDays" class="block font-poster text-xl sm:text-2xl font-bold text-neon-yellow leading-tight">00</span>
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-cyan-200/80">Días</span>
+        </div>
+        <div class="countdown-pill rounded-2xl py-2 px-1.5">
+          <span id="cdHours" class="block font-poster text-xl sm:text-2xl font-bold text-neon-cyan leading-tight">00</span>
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-cyan-200/80">Horas</span>
+        </div>
+        <div class="countdown-pill rounded-2xl py-2 px-1.5">
+          <span id="cdMinutes" class="block font-poster text-xl sm:text-2xl font-bold text-neon-pink leading-tight">00</span>
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-cyan-200/80">Min</span>
+        </div>
+        <div class="countdown-pill rounded-2xl py-2 px-1.5">
+          <span id="cdSeconds" class="block font-poster text-xl sm:text-2xl font-bold text-neon-lime leading-tight">00</span>
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-cyan-200/80">Seg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de Compartir por WhatsApp y Copiar Enlace -->
+    <section aria-label="Compartir invitación" class="w-full mt-5 flex flex-col sm:flex-row gap-2.5 no-print">
+      <button
+        id="shareWhatsAppBtn"
+        type="button"
+        class="flex-1 py-3 px-4 rounded-2xl btn-whatsapp-neon text-sm font-extrabold flex items-center justify-center gap-2.5 cursor-pointer"
+      >
+        <!-- Icono WhatsApp -->
+        <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.23-.38a9.85 9.85 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z" />
+        </svg>
+        <span>Compartir por WhatsApp</span>
+      </button>
+
+      <button
+        id="copyLinkBtn"
+        type="button"
+        class="py-3 px-4 rounded-2xl bg-slate-950/80 hover:bg-slate-900 border border-cyan-400/55 text-cyan-200 text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_14px_rgba(56,246,255,0.22)] transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span>Copiar link</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: FORMULARIO DE CONFIRMACIÓN DE ASISTENCIA (RSVP)              -->
+  <!-- ===================================================================== -->
+  <div
+    id="rsvpModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rsvpModalTitle"
+    class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md no-print"
+  >
+    <div class="relative w-full max-w-md rounded-3xl neon-modal-surface p-6 text-left space-y-4">
+      <button
+        id="closeRsvpModalBtn"
+        type="button"
+        aria-label="Cerrar formulario"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-fuchsia-300">
+          🎉 ¡Sumate a la fiesta!
+        </span>
+        <h2 id="rsvpModalTitle" class="font-poster text-2xl font-bold text-neon-yellow mt-0.5">
+          Confirmar asistencia
+        </h2>
+        <p class="text-xs text-slate-300 mt-1">
+          Sábado 12 - 16:30 hs · Miguel Cané 3770, San Fernando
+        </p>
+      </div>
+
+      <form id="rsvpForm" class="space-y-3.5">
+        <div>
+          <label for="guestNameInput" class="block text-xs font-bold text-cyan-200 mb-1">
+            Tu nombre y apellido *
+          </label>
+          <input
+            id="guestNameInput"
+            type="text"
+            required
+            placeholder="Ej: Sofía Martínez"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/45 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-fuchsia-400"
+          />
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/70 border border-white/10 p-3 space-y-2.5">
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input
+              id="hasCompanionCheckbox"
+              type="checkbox"
+              class="w-4 h-4 rounded accent-fuchsia-500 cursor-pointer"
+            />
+            <span class="text-xs sm:text-sm font-bold text-slate-200">
+              Voy con acompañante (+1)
+            </span>
+          </label>
+
+          <div id="companionNameWrapper" class="hidden">
+            <input
+              id="companionNameInput"
+              type="text"
+              placeholder="Nombre de tu acompañante"
+              class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-fuchsia-400/40 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-cyan-300"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="bringItemInput" class="block text-xs font-bold text-lime-300 mb-1">
+            🎁 ¿Qué vas a traer para compartir?
+          </label>
+          <input
+            id="bringItemInput"
+            type="text"
+            placeholder="Ej: Bebidas, algo dulce, picada, hielo..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-lime-400/45 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-lime-300"
+          />
+        </div>
+
+        <p id="rsvpFormError" class="hidden text-xs font-semibold text-rose-400">
+          Por favor, escribí tu nombre para generar tu Pase VIP.
+        </p>
+
+        <button
+          type="submit"
+          class="w-full py-3 px-4 rounded-2xl btn-neon-party font-poster text-lg font-bold tracking-wide cursor-pointer"
+        >
+          ¡Confirmar y generar Pase VIP!
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PASE DIGITAL VIP CONFIRMADO                                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="vipPassModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vipPassTitle"
+    class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-md rounded-3xl neon-modal-surface p-6 text-center space-y-4">
+      <button
+        id="closeVipPassModalBtn"
+        type="button"
+        aria-label="Cerrar pase VIP"
+        class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-400/15 border border-lime-400/50 text-lime-300 text-xs font-extrabold uppercase tracking-wider">
+        <span>✅ Asistencia Confirmada</span>
+      </div>
+
+      <div>
+        <h2 id="vipPassTitle" class="font-poster text-2xl sm:text-3xl font-bold text-neon-pink">
+          PASE DIGITAL VIP
+        </h2>
+        <p class="text-xs text-cyan-200 mt-0.5">
+          Despedida del Año · En la casa de Meche
+        </p>
+      </div>
+
+      <!-- Tarjeta del Pase -->
+      <div class="rounded-2xl bg-slate-900/90 border-2 border-dashed border-cyan-400/60 p-4 text-left space-y-2.5">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Invitado/a</span>
+          <span id="vipGuestName" class="text-sm font-extrabold text-white">—</span>
+        </div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Ingreso</span>
+          <span id="vipCompanionText" class="text-xs font-bold text-fuchsia-300">Individual</span>
+        </div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Para compartir</span>
+          <span id="vipBringItem" class="text-xs font-bold text-lime-300 text-right max-w-[60%]">—</span>
+        </div>
+        <div class="flex items-center justify-between pt-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Código VIP</span>
+          <span id="vipPassCode" class="font-mono text-sm font-extrabold text-yellow-300 tracking-widest">MECHE-2026</span>
+        </div>
+      </div>
+
+      <div class="no-print space-y-2 pt-1">
+        <button
+          id="sendRsvpWhatsAppBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-2xl btn-whatsapp-neon text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>📲 Avisar por WhatsApp que voy</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="editRsvpBtn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-slate-200 transition-colors cursor-pointer"
+          >
+            Editar datos
+          </button>
+          <button
+            id="printVipPassBtn"
+            type="button"
+            class="py-2.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-xs font-bold text-cyan-200 transition-colors cursor-pointer"
+          >
+            Guardar / Imprimir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ASISTENTE DE ENLACE PÚBLICO (EVITA ERROR 404 AL COMPARTIR)   -->
+  <!-- ===================================================================== -->
+  <div
+    id="shareLinkModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shareLinkModalTitle"
+    class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md no-print"
+  >
+    <div class="relative w-full max-w-md rounded-3xl neon-modal-surface p-6 text-left space-y-4">
+      <button
+        id="closeShareLinkModalBtn"
+        type="button"
+        aria-label="Cerrar asistente de enlace"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-300 mb-1">
+          ⚠️ Vista previa privada detectada
+        </span>
+        <h3 id="shareLinkModalTitle" class="font-poster text-xl sm:text-2xl font-bold text-neon-cyan leading-tight">
+          Evitá el error 404 al compartir
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+          El enlace interno del editor es temporal y da <strong class="text-rose-300">error 404</strong> si lo abrís en WhatsApp. Elegí una de estas opciones:
+        </p>
+      </div>
+
+      <!-- Paso 1: Descargar index.html listo para subir -->
+      <div class="rounded-2xl bg-slate-900/80 border border-cyan-400/35 p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-cyan-200">
+          1. Descargá el archivo listo para publicar gratis:
+        </p>
+        <button
+          id="downloadIndexHtmlBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-xs sm:text-sm font-bold text-cyan-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Descargar como index.html</span>
+        </button>
+        <p class="text-[11px] text-slate-400 leading-snug">
+          Subilo arrastrándolo a <span class="text-white font-semibold">app.netlify.com/drop</span> o <span class="text-white font-semibold">tiiny.host</span> (al llamarse <code class="text-lime-300">index.html</code> no da 404).
+        </p>
+      </div>
+
+      <!-- Paso 2: Pegar URL pública una vez publicada -->
+      <form id="savePublicUrlForm" class="space-y-2.5">
+        <label for="publicUrlInput" class="block text-xs font-bold text-fuchsia-200">
+          2. Pegá acá tu enlace público (<code class="text-cyan-300">https://...</code>):
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="publicUrlInput"
+            type="url"
+            placeholder="https://despedida-meche.netlify.app"
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-fuchsia-400/45 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-cyan-300"
+          />
+          <button
+            type="submit"
+            class="px-4 py-2.5 rounded-xl btn-neon-party text-xs sm:text-sm font-bold shrink-0 cursor-pointer"
+          >
+            Guardar
+          </button>
+        </div>
+        <p id="publicUrlError" class="hidden text-xs font-semibold text-rose-400">
+          Ingresá una URL válida que empiece con https://
+        </p>
+      </form>
+
+      <!-- Alternativa inmediata: compartir invitación por texto sin link -->
+      <div class="pt-2 border-t border-white/10">
+        <button
+          id="shareTextOnlyWhatsAppBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl btn-whatsapp-neon text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Enviar invitación por WhatsApp ahora (sin link)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast discreto -->
+  <div
+    id="toastMessage"
+    role="status"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-950/95 border border-emerald-400/65 text-xs sm:text-sm font-bold text-white shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap no-print"
+  >
+    ¡Listo!
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. CONFIGURACIÓN DEL EVENTO Y ESTADO DE CONFIRMACIÓN
+     * =========================================================================
+     */
+    const PUBLIC_INVITE_URL = '';
+
+    const STORAGE_KEYS = {
+      MY_RSVP: 'meche_despedida_my_rsvp_v2',
+      CUSTOM_PUBLIC_URL: 'meche_despedida_public_url_v2',
+    };
+
+    const EVENT_INFO = {
+      title: 'DESPEDIDA DEL AÑO',
+      subtitle: 'En la casa de Meche – ¡Se arma!',
+      dateTime: 'Sábado 12 - 16:30 hs',
+      address: 'Miguel Cané 3770, San Fernando',
+      giftText: 'Traer algo para compartir',
+      targetIso: '2026-12-12T16:30:00',
+    };
+
+    let guestRsvp = null;
+    try {
+      const savedRsvp = localStorage.getItem(STORAGE_KEYS.MY_RSVP);
+      if (savedRsvp) {
+        guestRsvp = JSON.parse(savedRsvp);
+      }
+    } catch (_) {
+      guestRsvp = null;
+    }
+
+    /**
+     * =========================================================================
+     * 2. MOTOR GRÁFICO HTML5 CANVAS (ESCENA FESTIVA INSPIRADA EN EL BOCETO)
+     * =========================================================================
+     */
+    const canvas = document.getElementById('partyCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let canvasWidth = window.innerWidth;
+    let canvasHeight = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const NEON_COLORS = [
+      '#ff2eb8',
+      '#38f6ff',
+      '#84ff00',
+      '#fff038',
+      '#a855f7',
+      '#ff7b00',
+    ];
+
+    // Partículas ambientales (estrellas, confeti y serpentinas)
+    const stars = [];
+    const confettiParticles = [];
+    const burstParticles = [];
+
+    function initSceneParticles() {
+      stars.length = 0;
+      confettiParticles.length = 0;
+
+      const starCount = Math.min(75, Math.floor((canvasWidth * canvasHeight) / 14000));
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.random() * canvasWidth,
+          y: Math.random() * canvasHeight,
+          size: 1.5 + Math.random() * 3.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.02 + Math.random() * 0.03,
+          color: i % 3 === 0 ? '#fff038' : i % 3 === 1 ? '#38f6ff' : '#ff7ce5',
+        });
+      }
+
+      const confettiCount = Math.min(55, Math.floor(canvasWidth / 16));
+      for (let i = 0; i < confettiCount; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvasWidth,
+          y: Math.random() * canvasHeight,
+          w: 6 + Math.random() * 7,
+          h: 3 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: 0.35 + Math.random() * 0.65,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.06,
+          color: NEON_COLORS[i % NEON_COLORS.length],
+          isStreamer: i % 4 === 0,
+        });
+      }
+    }
+
+    /**
+     * Ajusta el tamaño del canvas de manera responsiva respetando DevicePixelRatio
+     */
+    function resizeCanvas() {
+      canvasWidth = window.innerWidth;
+      canvasHeight = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(canvasWidth * dpr);
+      canvas.height = Math.floor(canvasHeight * dpr);
+      canvas.style.width = `${canvasWidth}px`;
+      canvas.style.height = `${canvasHeight}px`;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initSceneParticles();
+    }
+
+    /**
+     * Dispara una explosión de confeti y destellos neón en el canvas
+     */
+    function triggerCelebrationBurst(originX = canvasWidth / 2, originY = canvasHeight * 0.42) {
+      for (let i = 0; i < 65; i++) {
+        const angle = (Math.PI * 2 * i) / 65 + (Math.random() - 0.5) * 0.3;
+        const speed = 2.5 + Math.random() * 6.5;
+        burstParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 4 + Math.random() * 5,
+          color: NEON_COLORS[i % NEON_COLORS.length],
+          alpha: 1,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+        });
+      }
+    }
+
+    /**
+     * Dibuja una estrella de 4 o 5 puntas con resplandor neón
+     */
+    function drawStarShape(x, y, radius, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const angle = (i * Math.PI) / 2;
+        ctx.lineTo(Math.cos(angle) * radius * 1.4, Math.sin(angle) * radius * 1.4);
+        ctx.lineTo(
+          Math.cos(angle + Math.PI / 4) * radius * 0.4,
+          Math.sin(angle + Math.PI / 4) * radius * 0.4
+        );
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /**
+     * Dibuja nube con contorno neón rosa/celeste estilo boceto
+     */
+    function drawNeonCloud(cx, cy, scale) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      ctx.beginPath();
+      ctx.moveTo(-55, 16);
+      ctx.arc(-32, 4, 22, Math.PI * 0.75, Math.PI * 1.85);
+      ctx.arc(-4, -8, 28, Math.PI * 1.1, Math.PI * 1.95);
+      ctx.arc(28, 2, 21, Math.PI * 1.3, Math.PI * 0.35);
+      ctx.closePath();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.fill();
+
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#ff7ce5';
+      ctx.shadowColor = '#38f6ff';
+      ctx.shadowBlur = 14;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /**
+     * Dibuja el Sol superior sonriente con rayos de luz neón amarillos
+     */
+    function drawTopSmilingSun(cx, cy, radius, time) {
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Halo exterior
+      const halo = ctx.createRadialGradient(0, 0, radius * 0.6, 0, 0, radius * 2.1);
+      halo.addColorStop(0, 'rgba(255, 240, 56, 0.42)');
+      halo.addColorStop(0.55, 'rgba(255, 180, 30, 0.14)');
+      halo.addColorStop(1, 'rgba(255, 180, 30, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 2.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Rayos luminosos
+      const rayCount = 24;
+      ctx.strokeStyle = '#fff55a';
+      ctx.shadowColor = '#ffe600';
+      ctx.shadowBlur = 14;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < rayCount; i++) {
+        const angle = (i * Math.PI * 2) / rayCount + Math.sin(time * 0.9) * 0.03;
+        const pulse = i % 2 === 0 ? Math.sin(time * 3 + i) * 4 : Math.cos(time * 2.5 + i) * 3;
+        const innerR = radius + 7;
+        const outerR = radius + (i % 2 === 0 ? 26 : 18) + pulse;
+        ctx.lineWidth = i % 2 === 0 ? 3.2 : 2.2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle) * innerR, Math.sin(angle) * innerR);
+        ctx.lineTo(Math.cos(angle) * outerR, Math.sin(angle) * outerR);
+        ctx.stroke();
+      }
+
+      // Disco solar amarillo
+      const sunGrad = ctx.createRadialGradient(-radius * 0.25, -radius * 0.25, 4, 0, 0, radius);
+      sunGrad.addColorStop(0, '#fffb8f');
+      sunGrad.addColorStop(0.75, '#ffe619');
+      sunGrad.addColorStop(1, '#ffb703');
+
+      ctx.fillStyle = sunGrad;
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = '#fff77d';
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Ojitos cerrados felices (^ ^)
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#241038';
+      ctx.lineWidth = 3.4;
+      ctx.lineCap = 'round';
+
+      ctx.beginPath();
+      ctx.arc(-radius * 0.34, -radius * 0.1, radius * 0.15, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(radius * 0.34, -radius * 0.1, radius * 0.15, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+
+      // Sonrisa abierta
+      ctx.fillStyle = '#241038';
+      ctx.beginPath();
+      ctx.arc(0, radius * 0.12, radius * 0.34, 0.08 * Math.PI, 0.92 * Math.PI);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lengüita rosa
+      ctx.fillStyle = '#ff4fa3';
+      ctx.beginPath();
+      ctx.ellipse(0, radius * 0.35, radius * 0.16, radius * 0.09, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    /**
+     * Dibuja el Sol central con gafas de sol rosa neón y reflejo de palmeras
+     */
+    function drawCoolSunglassesSun(cx, cy, radius, time) {
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Rayos multicolor neón alrededor
+      const rayCount = 20;
+      for (let i = 0; i < rayCount; i++) {
+        const angle = (i * Math.PI * 2) / rayCount + time * 0.15;
+        const rayColor = NEON_COLORS[i % NEON_COLORS.length];
+        ctx.strokeStyle = rayColor;
+        ctx.shadowColor = rayColor;
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle) * (radius + 6), Math.sin(angle) * (radius + 6));
+        ctx.lineTo(Math.cos(angle) * (radius + 17), Math.sin(angle) * (radius + 17));
+        ctx.stroke();
+      }
+
+      // Cuerpo amarillo del sol
+      const grad = ctx.createRadialGradient(-radius * 0.2, -radius * 0.2, 4, 0, 0, radius);
+      grad.addColorStop(0, '#fff982');
+      grad.addColorStop(0.75, '#ffe01b');
+      grad.addColorStop(1, '#ffaa00');
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#fff566';
+      ctx.shadowColor = '#ffe600';
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cejas simpáticas
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#241038';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(-radius * 0.36, -radius * 0.42, radius * 0.16, Math.PI * 1.15, Math.PI * 1.8);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(radius * 0.36, -radius * 0.42, radius * 0.16, Math.PI * 1.2, Math.PI * 1.85);
+      ctx.stroke();
+
+      // Gafas de sol rosa neón
+      const lensW = radius * 0.56;
+      const lensH = radius * 0.42;
+      const lensY = -radius * 0.18;
+
+      ctx.shadowColor = '#ff2eb8';
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#120826';
+      ctx.strokeStyle = '#ff38c4';
+      ctx.lineWidth = 4;
+
+      // Cristal izquierdo
+      ctx.beginPath();
+      ctx.roundRect(-lensW - 4, lensY, lensW, lensH, [6, 6, 14, 14]);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cristal derecho
+      ctx.beginPath();
+      ctx.roundRect(4, lensY, lensW, lensH, [6, 6, 14, 14]);
+      ctx.fill();
+      ctx.stroke();
+
+      // Puente de las gafas
+      ctx.beginPath();
+      ctx.moveTo(-4, lensY + 7);
+      ctx.lineTo(4, lensY + 7);
+      ctx.stroke();
+
+      // Reflejo de palmeritas verde neón dentro de ambos cristales
+      ctx.shadowBlur = 0;
+      [-lensW * 0.5 - 4, lensW * 0.5 + 4].forEach((lx) => {
+        const ly = lensY + lensH * 0.78;
+        ctx.strokeStyle = '#84ff00';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.quadraticCurveTo(lx + 2, ly - 10, lx, ly - 15);
+        ctx.stroke();
+
+        // Hojitas reflejadas
+        ctx.beginPath();
+        ctx.moveTo(lx, ly - 15);
+        ctx.lineTo(lx - 7, ly - 13);
+        ctx.moveTo(lx, ly - 15);
+        ctx.lineTo(lx + 7, ly - 13);
+        ctx.moveTo(lx, ly - 15);
+        ctx.lineTo(lx - 5, ly - 19);
+        ctx.moveTo(lx, ly - 15);
+        ctx.lineTo(lx + 5, ly - 19);
+        ctx.stroke();
+      });
+
+      // Sonrisa canchera
+      ctx.fillStyle = '#241038';
+      ctx.beginPath();
+      ctx.arc(0, radius * 0.34, radius * 0.28, 0.05 * Math.PI, 0.95 * Math.PI);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#ff4fa3';
+      ctx.beginPath();
+      ctx.ellipse(0, radius * 0.52, radius * 0.13, radius * 0.07, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    /**
+     * Dibuja palmeras laterales con brillo verde y cian neón
+     */
+    function drawNeonPalmTree(baseX, baseY, direction, scale, time) {
+      ctx.save();
+      ctx.translate(baseX, baseY);
+      ctx.scale(direction * scale, scale);
+
+      const sway = Math.sin(time * 1.4 + direction) * 5;
+      const topX = 62 + sway;
+      const topY = -175;
+
+      // Tronco curvo
+      ctx.strokeStyle = '#facc15';
+      ctx.shadowColor = '#84ff00';
+      ctx.shadowBlur = 10;
+      ctx.lineWidth = 12;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(22, -90, topX, topY);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#3b1d0e';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(22, -90, topX, topY);
+      ctx.stroke();
+
+      // Hojas de palmera con contorno neón
+      const fronds = [
+        { angle: -2.6, len: 88, curve: 26 },
+        { angle: -2.05, len: 96, curve: 22 },
+        { angle: -1.35, len: 85, curve: 18 },
+        { angle: -0.55, len: 92, curve: 22 },
+        { angle: 0.08, len: 84, curve: 25 },
+      ];
+
+      fronds.forEach((f, idx) => {
+        ctx.save();
+        ctx.translate(topX, topY);
+        ctx.rotate(f.angle + Math.sin(time * 1.8 + idx) * 0.04);
+
+        ctx.strokeStyle = idx % 2 === 0 ? '#84ff00' : '#38f6ff';
+        ctx.shadowColor = idx % 2 === 0 ? '#84ff00' : '#38f6ff';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = '#064e3b';
+        ctx.lineWidth = 2.4;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(f.len * 0.5, -f.curve, f.len, 10);
+        ctx.quadraticCurveTo(f.len * 0.48, -f.curve * 0.25, 0, 0);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    /**
+     * Dibuja copa de cóctel neón festiva
+     */
+    function drawNeonCocktail(x, y, tilt, scale) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      ctx.scale(scale, scale);
+
+      ctx.shadowColor = '#ff2eb8';
+      ctx.shadowBlur = 12;
+
+      // Rodaja de lima
+      ctx.strokeStyle = '#84ff00';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(16, -22, 10, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Sorbete neón
+      ctx.strokeStyle = '#ff47c6';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-4, -8);
+      ctx.lineTo(-14, -30);
+      ctx.stroke();
+
+      // Copa triangular
+      ctx.fillStyle = 'rgba(255, 46, 184, 0.35)';
+      ctx.strokeStyle = '#38f6ff';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-20, -20);
+      ctx.lineTo(20, -20);
+      ctx.lineTo(0, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Tallo y base
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.lineTo(0, 26);
+      ctx.moveTo(-12, 26);
+      ctx.lineTo(12, 26);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    /**
+     * Dibuja las olas neón brillantes en el borde inferior
+     */
+    function drawBottomNeonWaves(time) {
+      const waveY = canvasHeight - 24;
+
+      // Onda de fondo cian
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, canvasHeight);
+      for (let x = 0; x <= canvasWidth; x += 16) {
+        const y = waveY + Math.sin(x * 0.018 + time * 2.2) * 8;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(canvasWidth, canvasHeight);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(14, 116, 144, 0.42)';
+      ctx.fill();
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#38f6ff';
+      ctx.shadowColor = '#38f6ff';
+      ctx.shadowBlur = 14;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /**
+     * Bucle principal de animación del Canvas
+     */
+    function animateCanvas(timestamp = 0) {
+      const time = timestamp * 0.001;
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+      // 1. Degradado de cielo atardecer eléctrico -> noche festiva
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, canvasHeight);
+      skyGrad.addColorStop(0, '#0ea5e9');
+      skyGrad.addColorStop(0.28, '#38bdf8');
+      skyGrad.addColorStop(0.48, '#f472b6');
+      skyGrad.addColorStop(0.65, '#1e1b4b');
+      skyGrad.addColorStop(1, '#05081c');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+      // 2. Estrellas centelleantes
+      stars.forEach((s) => {
+        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(time * 2 + s.phase));
+        drawStarShape(s.x, s.y, s.size, s.color, alpha);
+      });
+
+      // 3. Nubes neón superiores
+      const cloudDrift = Math.sin(time * 0.5) * 14;
+      drawNeonCloud(canvasWidth * 0.14 + cloudDrift, 128, 0.85);
+      drawNeonCloud(canvasWidth * 0.86 - cloudDrift, 136, 0.85);
+
+      // 4. Sol superior sonriente
+      const topSunRadius = Math.min(54, Math.max(40, canvasWidth * 0.11));
+      drawTopSmilingSun(canvasWidth * 0.5, 76, topSunRadius, time);
+
+      // 5. Palmeras laterales
+      const palmScale = canvasWidth < 480 ? 0.72 : 0.95;
+      drawNeonPalmTree(-12, canvasHeight * 0.56, 1, palmScale, time);
+      drawNeonPalmTree(canvasWidth + 12, canvasHeight * 0.56, -1, palmScale, time);
+
+      // 6. Sol central con gafas de sol rosa neón
+      const coolSunRadius = Math.min(48, Math.max(38, canvasWidth * 0.1));
+      drawCoolSunglassesSun(canvasWidth * 0.5, 275, coolSunRadius, time);
+
+      // 7. Cócteles neón decorativos
+      drawNeonCocktail(Math.max(36, canvasWidth * 0.1), canvasHeight * 0.84, -0.18, 0.85);
+      drawNeonCocktail(Math.min(canvasWidth - 36, canvasWidth * 0.88), canvasHeight * 0.57, 0.2, 0.78);
+
+      // 8. Confeti y serpentinas flotantes
+      confettiParticles.forEach((p) => {
+        p.x += p.vx + Math.sin(time * 2 + p.angle) * 0.25;
+        p.y += p.vy;
+        p.angle += p.vAngle;
+
+        if (p.y > canvasHeight + 12) {
+          p.y = -12;
+          p.x = Math.random() * canvasWidth;
+        }
+        if (p.x < -15) p.x = canvasWidth + 15;
+        if (p.x > canvasWidth + 15) p.x = -15;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 6;
+        if (p.isStreamer) {
+          ctx.fillRect(-p.w, -1.5, p.w * 2, 3);
+        } else {
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx.restore();
+      });
+
+      // 9. Partículas de explosión (al confirmar asistencia o tocar el sol)
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const bp = burstParticles[i];
+        bp.x += bp.vx;
+        bp.y += bp.vy;
+        bp.vy += 0.14;
+        bp.alpha -= 0.015;
+        bp.rotation += bp.vRot;
+
+        if (bp.alpha <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(bp.x, bp.y);
+        ctx.rotate(bp.rotation);
+        ctx.globalAlpha = bp.alpha;
+        ctx.fillStyle = bp.color;
+        ctx.shadowColor = bp.color;
+        ctx.shadowBlur = 8;
+        ctx.fillRect(-bp.size / 2, -bp.size / 2, bp.size, bp.size * 0.65);
+        ctx.restore();
+      }
+
+      // 10. Olas neón inferiores
+      drawBottomNeonWaves(time);
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    /**
+     * =========================================================================
+     * 3. CONTADOR REGRESIVO EN VIVO
+     * =========================================================================
+     */
+    function updateCountdown() {
+      const targetTime = new Date(EVENT_INFO.targetIso).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, targetTime - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    /**
+     * =========================================================================
+     * 4. INTERFAZ RSVP Y PASE DIGITAL VIP
+     * =========================================================================
+     */
+    function renderRsvpState() {
+      const btnLabel = document.getElementById('rsvpBtnLabel');
+      const checkBox = document.getElementById('rsvpCheckIconBox');
+      const viewPassBtn = document.getElementById('viewMyVipPassBtn');
+
+      if (guestRsvp && guestRsvp.guestName) {
+        btnLabel.textContent = '¡Asistencia confirmada!';
+        checkBox.classList.add('bg-pink-500', 'border-pink-300', 'scale-110');
+        viewPassBtn.classList.remove('hidden');
+        viewPassBtn.classList.add('flex');
+
+        document.getElementById('vipGuestName').textContent = guestRsvp.guestName;
+        document.getElementById('vipCompanionText').textContent = guestRsvp.hasCompanion
+          ? guestRsvp.companionName
+            ? `+1 (${guestRsvp.companionName})`
+            : 'Con acompañante (+1)'
+          : 'Individual';
+        document.getElementById('vipBringItem').textContent = guestRsvp.bringItem || '¡Toda la buena onda!';
+        document.getElementById('vipPassCode').textContent = guestRsvp.code || 'MECHE-VIP';
+      } else {
+        btnLabel.textContent = 'Confirmar asistencia';
+        checkBox.classList.remove('bg-pink-500', 'border-pink-300', 'scale-110');
+        viewPassBtn.classList.add('hidden');
+        viewPassBtn.classList.remove('flex');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. COMPARTIR POR WHATSAPP, COPIAR LINK Y PROTECCIÓN CONTRA ERROR 404
+     * =========================================================================
+     */
+    let pendingShareAction = 'whatsapp';
+
+    function showToast(text) {
+      const toast = document.getElementById('toastMessage');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function openModal(el) {
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(el) {
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    /**
+     * Determina si existe una URL pública válida (evitando URLs temporales de vista previa que dan 404)
+     */
+    function getValidShareUrl() {
+      const configuredUrl = (PUBLIC_INVITE_URL || '').trim();
+      if (/^https?:\/\//i.test(configuredUrl)) {
+        return configuredUrl;
+      }
+
+      try {
+        const savedUrl = (localStorage.getItem(STORAGE_KEYS.CUSTOM_PUBLIC_URL) || '').trim();
+        if (/^https?:\/\//i.test(savedUrl)) {
+          return savedUrl;
+        }
+      } catch (_) {}
+
+      const currentHref = window.location.href || '';
+      const isSandboxOrLocal =
+        !currentHref.startsWith('http') ||
+        currentHref.startsWith('about:') ||
+        currentHref.startsWith('blob:') ||
+        /localhost|127\.0\.0\.1|usercontent\.goog|googleusercontent\.com|webcontainer|stackblitz|codesandbox/i.test(currentHref);
+
+      return isSandboxOrLocal ? '' : currentHref;
+    }
+
+    /**
+     * Abre WhatsApp de forma segura tanto en móvil como en escritorio
+     */
+    function openWhatsAppWithText(text) {
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) {
+        const tempLink = document.createElement('a');
+        tempLink.href = waUrl;
+        tempLink.target = '_blank';
+        tempLink.rel = 'noopener noreferrer';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+      }
+    }
+
+    /**
+     * Abre WhatsApp con el mensaje festivo formateado y el enlace público de la invitación
+     */
+    function shareInvitationWhatsApp(includeLink = true) {
+      const shareUrl = includeLink ? getValidShareUrl() : '';
+
+      if (includeLink && !shareUrl) {
+        pendingShareAction = 'whatsapp';
+        openModal(document.getElementById('shareLinkModal'));
+        return;
+      }
+
+      const lines = [
+        `🎉 *${EVENT_INFO.title}* 🎉`,
+        `✨ _${EVENT_INFO.subtitle}_`,
+        ``,
+        `📅 *Cuándo:* ${EVENT_INFO.dateTime}`,
+        `📍 *Dónde:* ${EVENT_INFO.address}`,
+        `🎁 *Nota:* ${EVENT_INFO.giftText}`,
+      ];
+
+      if (shareUrl) {
+        lines.push(``, `👉 Confirmá tu asistencia y mirá tu Pase VIP acá:`, shareUrl);
+      }
+
+      openWhatsAppWithText(lines.join('\n'));
+    }
+
+    /**
+     * Envía la confirmación personalizada del invitado directamente por WhatsApp
+     */
+    function sendRsvpConfirmationWhatsApp() {
+      if (!guestRsvp) {
+        shareInvitationWhatsApp(true);
+        return;
+      }
+
+      const companionDetail = guestRsvp.hasCompanion
+        ? guestRsvp.companionName
+          ? `Voy con +1 (${guestRsvp.companionName})`
+          : 'Voy con +1 acompañante'
+        : 'Voy solo/a';
+
+      const message = [
+        `🥳 *¡Confirmo asistencia a la ${EVENT_INFO.title}!*`,
+        `👤 *Nombre:* ${guestRsvp.guestName} (${companionDetail})`,
+        `🎁 *Llevo para compartir:* ${guestRsvp.bringItem || '¡Toda la buena onda!'}`,
+        `🎟️ *Pase VIP:* ${guestRsvp.code}`,
+        ``,
+        `📍 ${EVENT_INFO.address} — ${EVENT_INFO.dateTime}`,
+      ].join('\n');
+
+      openWhatsAppWithText(message);
+    }
+
+    /**
+     * Copia texto al portapapeles usando fallback textarea compatible con iframes
+     */
+    function copyTextToClipboard(textToCopy, successMsg) {
+      const textArea = document.createElement('textarea');
+      textArea.value = textToCopy;
+      textArea.setAttribute('readonly', '');
+      textArea.style.position = 'fixed';
+      textArea.style.top = '-9999px';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (err) {
+        console.error('Error al copiar enlace:', err);
+      } finally {
+        document.body.removeChild(textArea);
+      }
+
+      if (copied) {
+        showToast(successMsg);
+      } else {
+        showToast('No se pudo copiar automáticamente, copiá el enlace manualmente');
+      }
+    }
+
+    /**
+     * Copia el enlace público de la invitación o abre el asistente si aún es vista previa
+     */
+    function copyInvitationLink() {
+      const shareUrl = getValidShareUrl();
+      if (!shareUrl) {
+        pendingShareAction = 'copy';
+        openModal(document.getElementById('shareLinkModal'));
+        return;
+      }
+
+      copyTextToClipboard(shareUrl, '¡Enlace copiado para pegar en WhatsApp!');
+    }
+
+    /**
+     * Descarga el HTML completo nombrado como index.html para evitar errores 404 al alojarlo
+     */
+    function downloadAsIndexHtml() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      showToast('📥 Archivo index.html descargado');
+    }
+
+    /**
+     * =========================================================================
+     * 6. INICIALIZACIÓN AL CARGAR LA VENTANA
+     * =========================================================================
+     */
+    window.addEventListener('load', () => {
+      try {
+        // 1. Iniciar Canvas y bucle animado
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        animateCanvas();
+
+        // Interacción festiva al tocar el canvas o el sol con gafas
+        canvas.addEventListener('click', (e) => {
+          triggerCelebrationBurst(e.clientX, e.clientY);
+        });
+        document.getElementById('coolSunTapZone').addEventListener('click', (e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        // 2. Iniciar Contador Regresivo
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 3. Restaurar estado RSVP si ya confirmó
+        renderRsvpState();
+
+        // Referencias a modales
+        const rsvpModal = document.getElementById('rsvpModal');
+        const vipPassModal = document.getElementById('vipPassModal');
+        const shareLinkModal = document.getElementById('shareLinkModal');
+
+        // Abrir formulario RSVP (o Pase VIP si ya confirmó)
+        document.getElementById('openRsvpBtn').addEventListener('click', () => {
+          if (guestRsvp && guestRsvp.guestName) {
+            openModal(vipPassModal);
+          } else {
+            openModal(rsvpModal);
+          }
+        });
+
+        document.getElementById('viewMyVipPassBtn').addEventListener('click', () => {
+          openModal(vipPassModal);
+        });
+
+        document.getElementById('closeRsvpModalBtn').addEventListener('click', () => closeModal(rsvpModal));
+        rsvpModal.addEventListener('click', (e) => {
+          if (e.target === rsvpModal) closeModal(rsvpModal);
+        });
+
+        document.getElementById('closeVipPassModalBtn').addEventListener('click', () => closeModal(vipPassModal));
+        vipPassModal.addEventListener('click', (e) => {
+          if (e.target === vipPassModal) closeModal(vipPassModal);
+        });
+
+        // Toggle campo de acompañante +1
+        const hasCompanionCheckbox = document.getElementById('hasCompanionCheckbox');
+        const companionNameWrapper = document.getElementById('companionNameWrapper');
+        hasCompanionCheckbox.addEventListener('change', () => {
+          if (hasCompanionCheckbox.checked) {
+            companionNameWrapper.classList.remove('hidden');
+          } else {
+            companionNameWrapper.classList.add('hidden');
+          }
+        });
+
+        // Enviar formulario de confirmación
+        document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('guestNameInput');
+          const companionInput = document.getElementById('companionNameInput');
+          const bringInput = document.getElementById('bringItemInput');
+          const errorEl = document.getElementById('rsvpFormError');
+
+          const cleanName = nameInput.value.trim();
+          if (!cleanName) {
+            errorEl.classList.remove('hidden');
+            nameInput.focus();
+            return;
+          }
+          errorEl.classList.add('hidden');
+
+          const randomNum = Math.floor(1000 + Math.random() * 9000);
+          guestRsvp = {
+            guestName: cleanName,
+            hasCompanion: hasCompanionCheckbox.checked,
+            companionName: companionInput.value.trim(),
+            bringItem: bringInput.value.trim() || '¡Toda la buena onda!',
+            code: (guestRsvp && guestRsvp.code) || `MECHE-${randomNum}`,
+          };
+
+          try {
+            localStorage.setItem(STORAGE_KEYS.MY_RSVP, JSON.stringify(guestRsvp));
+          } catch (_) {}
+
+          renderRsvpState();
+          closeModal(rsvpModal);
+          openModal(vipPassModal);
+          triggerCelebrationBurst(canvasWidth / 2, canvasHeight * 0.45);
+          showToast('🎉 ¡Asistencia confirmada! Ya tenés tu Pase VIP');
+        });
+
+        // Editar confirmación desde el Pase VIP
+        document.getElementById('editRsvpBtn').addEventListener('click', () => {
+          if (guestRsvp) {
+            document.getElementById('guestNameInput').value = guestRsvp.guestName || '';
+            hasCompanionCheckbox.checked = Boolean(guestRsvp.hasCompanion);
+            if (guestRsvp.hasCompanion) {
+              companionNameWrapper.classList.remove('hidden');
+            } else {
+              companionNameWrapper.classList.add('hidden');
+            }
+            document.getElementById('companionNameInput').value = guestRsvp.companionName || '';
+            document.getElementById('bringItemInput').value =
+              guestRsvp.bringItem === '¡Toda la buena onda!' ? '' : guestRsvp.bringItem || '';
+          }
+          closeModal(vipPassModal);
+          openModal(rsvpModal);
+        });
+
+        // Imprimir / Guardar PDF del Pase VIP
+        document.getElementById('printVipPassBtn').addEventListener('click', () => {
+          window.print();
+        });
+
+        // Botones de WhatsApp y Copiar Link
+        document.getElementById('shareWhatsAppBtn').addEventListener('click', () => shareInvitationWhatsApp(true));
+        document.getElementById('copyLinkBtn').addEventListener('click', copyInvitationLink);
+        document.getElementById('sendRsvpWhatsAppBtn').addEventListener('click', sendRsvpConfirmationWhatsApp);
+
+        // Modal asistente de enlace público (evita 404)
+        document.getElementById('closeShareLinkModalBtn').addEventListener('click', () => closeModal(shareLinkModal));
+        shareLinkModal.addEventListener('click', (e) => {
+          if (e.target === shareLinkModal) closeModal(shareLinkModal);
+        });
+        document.getElementById('downloadIndexHtmlBtn').addEventListener('click', downloadAsIndexHtml);
+        document.getElementById('shareTextOnlyWhatsAppBtn').addEventListener('click', () => {
+          closeModal(shareLinkModal);
+          shareInvitationWhatsApp(false);
+        });
+
+        document.getElementById('savePublicUrlForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const urlInput = document.getElementById('publicUrlInput');
+          const urlError = document.getElementById('publicUrlError');
+          const val = urlInput.value.trim();
+
+          if (!/^https?:\/\/.+\..+/i.test(val)) {
+            urlError.classList.remove('hidden');
+            urlInput.focus();
+            return;
+          }
+          urlError.classList.add('hidden');
+
+          try {
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_PUBLIC_URL, val);
+          } catch (_) {}
+
+          closeModal(shareLinkModal);
+          if (pendingShareAction === 'copy') {
+            copyTextToClipboard(val, '¡Enlace público guardado y copiado!');
+          } else {
+            shareInvitationWhatsApp(true);
+          }
+        });
+
+        // Cerrar modales con tecla Escape
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeModal(rsvpModal);
+            closeModal(vipPassModal);
+            closeModal(shareLinkModal);
+          }
+        });
+      } catch (err) {
+        console.error('Error al inicializar la invitación:', err);
+      }
+    });
+  </script>
+</body>
+</html>
